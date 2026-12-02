@@ -41,7 +41,7 @@
         "command": null,
         "note": "",
         "createdAt": 1796201051,
-        "color": "#303133"
+        "color": "#34495e"
     },
     {
         "id": "95f9980c42da",
@@ -55,7 +55,8 @@
         "cwd": null,
         "command": null,
         "note": "",
-        "createdAt": 1796203191
+        "createdAt": 1796203191,
+        "color": "#34495e"
     },
     {
         "id": "a7ae80f5e1a0",
@@ -111,7 +112,8 @@
         "cwd": null,
         "command": null,
         "note": "",
-        "createdAt": 1796203584
+        "createdAt": 1796203584,
+        "color": "#e67e22"
     },
     {
         "id": "e802274f73b5",
@@ -125,7 +127,8 @@
         "cwd": null,
         "command": null,
         "note": "",
-        "createdAt": 1796204677
+        "createdAt": 1796204677,
+        "color": "#16a085"
     },
     {
         "id": "7498827f8fd0",
@@ -139,7 +142,8 @@
         "cwd": null,
         "command": null,
         "note": "",
-        "createdAt": 1796204712
+        "createdAt": 1796204712,
+        "color": "#16a085"
     },
     {
         "id": "00a0811dd74a",
