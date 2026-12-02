@@ -1,0 +1,32 @@
+[
+    {
+        "id": "1ce9d9b0b77b",
+        "name": "Moondrop-Service",
+        "color": "#1abc9c"
+    },
+    {
+        "id": "0327579db28e",
+        "name": "常用工具",
+        "color": "#2980b9"
+    },
+    {
+        "id": "e0f7c09533f1",
+        "name": "OIDC",
+        "color": "#3498db"
+    },
+    {
+        "id": "external",
+        "name": "外部网站",
+        "color": "#f39c12"
+    },
+    {
+        "id": "dev",
+        "name": "开发工具",
+        "color": "#1abc9c"
+    },
+    {
+        "id": "other",
+        "name": "其他",
+        "color": "#9b59b6"
+    }
+]
