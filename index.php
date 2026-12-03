@@ -99,7 +99,7 @@ foreach ($sites as $index => $site) {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>本地网站中台</title>
-<link rel="stylesheet" href="assets/style.css?v=20261203b">
+<link rel="stylesheet" href="assets/style.css?v=20261203e">
 <script>
 (function () {
     try {

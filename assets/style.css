@@ -87,6 +87,10 @@ a { color: inherit; text-decoration: none; }
 .brand-title { font-size: 15px; font-weight: 750; letter-spacing: -.2px; line-height: 1.2; }
 .brand-sub { font-size: 10px; color: var(--muted); letter-spacing: 1px; margin-top: 1px; }
 .hero-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+/* header 内的 logo 与按钮去掉圆角，不影响弹窗按钮 */
+.appbar .brand-mark,
+.appbar .btn,
+.appbar .icon-btn { border-radius: 0; }
 
 .page { max-width: 1400px; margin: 0 auto; padding: 20px 28px 44px; }
 
@@ -130,7 +134,7 @@ a { color: inherit; text-decoration: none; }
     justify-content: flex-start;
     height: 116px;
     padding: 12px 13px;
-    border-radius: 10px;
+    border-radius: 0;
     background: var(--card-bg, #1abc9c);
     color: rgb(var(--card-fg, 255,255,255));
     box-shadow: var(--shadow);
@@ -310,6 +314,22 @@ a { color: inherit; text-decoration: none; }
 }
 .toast.error { border-left-color: var(--danger); }
 @keyframes slide { from { transform: translateX(16px); opacity: 0; } to { transform: none; opacity: 1; } }
+
+/* ---------- 统一直角：弹窗 / 按钮 / 输入框 / 色板 / 提示 ---------- */
+.btn,
+.group-count,
+.empty,
+.footer code,
+.modal-panel,
+.local-fields,
+.field input,
+.field select,
+.color-row input[type="color"],
+.swatch,
+.toast,
+.icon-btn {
+    border-radius: 0;
+}
 
 @media (max-width: 1180px) {
     .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
