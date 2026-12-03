@@ -1,0 +1,17 @@
+Windows Registry Editor Version 5.00
+
+; 注册 sitehub:// 协议，关联本地启动器
+; 双击本文件并确认即可；卸载时删除下面三个键
+
+[HKEY_CURRENT_USER\Software\Classes\sitehub]
+@="URL:sitehub Protocol"
+"URL Protocol"=""
+
+[HKEY_CURRENT_USER\Software\Classes\sitehub\shell]
+@="open"
+
+[HKEY_CURRENT_USER\Software\Classes\sitehub\shell\open]
+@="打开"
+
+[HKEY_CURRENT_USER\Software\Classes\sitehub\shell\open\command]
+@="powershell.exe -NoProfile -ExecutionPolicy Bypass -File \"C:\\phpstudy_pro\\WWW\\site-hub\\tools\\launcher.ps1\" \"%1\""

@@ -15,6 +15,11 @@
         "color": "#3498db"
     },
     {
+        "id": "da6e1198febf",
+        "name": "公司内部",
+        "color": "#1abc9c"
+    },
+    {
         "id": "external",
         "name": "外部网站",
         "color": "#f39c12"

@@ -1,0 +1,5 @@
+Windows Registry Editor Version 5.00
+
+; 取消 sitehub:// 协议注册
+
+[-HKEY_CURRENT_USER\Software\Classes\sitehub]

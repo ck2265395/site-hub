@@ -67,6 +67,37 @@ function urlField(array $payload): string
     return $url;
 }
 
+/**
+ * 本地应用卡片：把 exe 路径编码成 sitehub:// 协议链接。
+ */
+function appUrlField(array $payload): string
+{
+    $path = trim((string) ($payload['exePath'] ?? ''));
+    if ($path === '') {
+        throw new InvalidArgumentException('程序路径不能为空');
+    }
+    if (strlen($path) > 500) {
+        throw new InvalidArgumentException('程序路径过长');
+    }
+    if (str_contains($path, "\0")) {
+        throw new InvalidArgumentException('程序路径包含非法字符');
+    }
+
+    return 'sitehub://open?path=' . rawurlencode($path);
+}
+
+/**
+ * 从 sitehub:// 协议链接中解出原始 exe 路径（编辑表单与卡片展示用）。
+ */
+function decodeAppUrl(string $url): string
+{
+    if (str_starts_with($url, 'sitehub://open?path=')) {
+        return rawurldecode(substr($url, strlen('sitehub://open?path=')));
+    }
+
+    return $url;
+}
+
 function normalizeSiteInput(array $payload, Repository $repo): array
 {
     $categoryId = textField($payload, 'categoryId', 64) ?? '';
@@ -98,9 +129,11 @@ function normalizeSiteInput(array $payload, Repository $repo): array
         $icon = isset($chars[0]) ? strtoupper($chars[0]) : '#';
     }
 
+    $url = $kind->isApp() ? appUrlField($payload) : urlField($payload);
+
     return [
         'name' => $name,
-        'url' => urlField($payload),
+        'url' => $url,
         'icon' => $icon,
         'categoryId' => $categoryId,
         'kind' => $kind,

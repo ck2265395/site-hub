@@ -99,7 +99,7 @@ foreach ($sites as $index => $site) {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>本地网站中台</title>
-<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/style.css?v=20261203b">
 <script>
 (function () {
     try {
@@ -168,20 +168,22 @@ foreach ($sites as $index => $site) {
                         <div class="group-empty">暂无网站</div>
                     <?php else: ?>
                         <div class="grid">
-                            <?php foreach ($group['sites'] as $entry): ?>
+                            <?php foreach ($group['sites'] as $siteIndex => $entry): ?>
                                 <?php
                                 $site = $entry['site'];
                                 $cardBg = $site->color !== '' ? $site->color : $cardPalette[$entry['colorIndex'] % count($cardPalette)];
                                 $cardFg = cardForeground($cardBg);
                                 $isUp = (bool) ($statusMap[$site->id] ?? false);
+                                $isFirst = $siteIndex === 0;
+                                $isLast = $siteIndex === count($group['sites']) - 1;
                                 ?>
                                 <article class="site-card"
                                          style="--card-bg:<?= e($cardBg) ?>;--card-fg:<?= e($cardFg) ?>"
                                          data-id="<?= e($site->id) ?>"
                                          data-site="<?= e(json_encode($site->toArray(), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES)) ?>">
                                     <div class="card-actions">
-                                        <button type="button" class="icon-btn" data-act="move" data-direction="up" title="前移"><svg class="icon"><use href="#i-up"></use></svg></button>
-                                        <button type="button" class="icon-btn" data-act="move" data-direction="down" title="后移"><svg class="icon"><use href="#i-down"></use></svg></button>
+                                        <button type="button" class="icon-btn" data-act="move" data-direction="up" <?= $isFirst ? 'disabled title="已是本组第一个"' : 'title="前移"' ?>><svg class="icon"><use href="#i-up"></use></svg></button>
+                                        <button type="button" class="icon-btn" data-act="move" data-direction="down" <?= $isLast ? 'disabled title="已是本组最后一个"' : 'title="后移"' ?>><svg class="icon"><use href="#i-down"></use></svg></button>
                                         <span class="action-sep"></span>
                                         <button type="button" class="icon-btn" data-act="edit" title="编辑"><svg class="icon"><use href="#i-edit"></use></svg></button>
                                         <button type="button" class="icon-btn danger" data-act="delete" title="删除"><svg class="icon"><use href="#i-close"></use></svg></button>
@@ -190,9 +192,15 @@ foreach ($sites as $index => $site) {
                                     <div class="card-main">
                                         <div class="card-info">
                                             <h3 class="site-name" title="<?= e($site->name) ?>"><?= e($site->name) ?></h3>
-                                            <a class="site-url" href="<?= e($site->url) ?>" target="_blank" rel="noopener noreferrer" title="<?= e($site->url) ?>">
-                                                <?= e($site->url) ?> <span>↗</span>
-                                            </a>
+                                            <?php if ($site->kind->isApp()): ?>
+                                                <a class="site-url" href="<?= e($site->url) ?>" title="点击启动 <?= e($site->exePath()) ?>">
+                                                    <?= e($site->exePath()) ?> <span>▶</span>
+                                                </a>
+                                            <?php else: ?>
+                                                <a class="site-url" href="<?= e($site->url) ?>" target="_blank" rel="noopener noreferrer" title="<?= e($site->url) ?>">
+                                                    <?= e($site->url) ?> <span>↗</span>
+                                                </a>
+                                            <?php endif; ?>
                                             <?php if ($site->kind->isLocal()): ?>
                                                 <div class="status-line">
                                                     <span class="status-dot <?= $isUp ? 'up' : 'down' ?>"></span>
@@ -231,7 +239,8 @@ foreach ($sites as $index => $site) {
             <input type="hidden" name="id" id="siteId">
             <div class="form-grid">
                 <label class="field span-2">网站名称 <input name="name" id="fName" required maxlength="60" placeholder="例如：OIDC 平台"></label>
-                <label class="field span-2">网址 <input name="url" id="fUrl" type="url" required placeholder="http://localhost:3200/"></label>
+                <label class="field span-2" id="fUrlField">网址 <input name="url" id="fUrl" type="url" required placeholder="http://localhost:3200/"></label>
+                <label class="field span-2 off" id="fExeField">程序路径 <input name="exePath" id="fExePath" placeholder="C:\Program Files\PortLens\PortLens.exe"></label>
                 <label class="field">分类
                     <select name="categoryId" id="fCategory" required>
                         <?php foreach ($categories as $category): ?>
@@ -243,6 +252,7 @@ foreach ($sites as $index => $site) {
                     <select name="kind" id="fKind">
                         <option value="local">本地网站（显示运行状态和启动命令）</option>
                         <option value="remote">外部网站</option>
+                        <option value="app">本地应用（点击启动 Windows 程序）</option>
                     </select>
                 </label>
                 <div class="local-fields span-2" id="localFields">
@@ -341,6 +351,6 @@ foreach ($sites as $index => $site) {
 
 <div class="toast-wrap" id="toastWrap"></div>
 
-<script src="assets/app.js"></script>
+<script src="assets/app.js?v=20261203b"></script>
 </body>
 </html>

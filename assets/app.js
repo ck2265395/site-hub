@@ -79,7 +79,12 @@
     /* ---------- 网站表单 ---------- */
     function syncKindFields() {
         const isLocal = fKind.value === 'local';
+        const isApp = fKind.value === 'app';
         localFields.classList.toggle('off', !isLocal);
+        $('#fUrlField').classList.toggle('off', isApp);
+        $('#fExeField').classList.toggle('off', !isApp);
+        $('#fUrl').required = !isApp;
+        $('#fExePath').required = isApp;
         $('#fHost').required = isLocal;
         $('#fPort').required = isLocal;
     }
@@ -111,7 +116,11 @@
 
         $('#siteId').value = data.id;
         $('#fName').value = data.name;
-        $('#fUrl').value = data.url;
+        $('#fUrl').value = data.kind === 'app' ? '' : data.url;
+        const prefix = 'sitehub://open?path=';
+        $('#fExePath').value = data.url.startsWith(prefix)
+            ? decodeURIComponent(data.url.slice(prefix.length))
+            : '';
         $('#fCategory').value = data.categoryId;
         $('#fKind').value = data.kind;
         $('#fHost').value = data.host || '';

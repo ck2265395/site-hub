@@ -78,8 +78,25 @@ final readonly class Site
 
     public function address(): string
     {
+        if ($this->kind->isApp()) {
+            return $this->exePath();
+        }
+
         return $this->kind->isLocal() && $this->host !== null
             ? $this->host . ':' . $this->port
             : (string) parse_url($this->url, PHP_URL_HOST);
+    }
+
+    /**
+     * 本地应用卡片展示用的 exe 路径（从 sitehub:// 协议链接解出）。
+     */
+    public function exePath(): string
+    {
+        $prefix = 'sitehub://open?path=';
+        if (str_starts_with($this->url, $prefix)) {
+            return rawurldecode(substr($this->url, strlen($prefix)));
+        }
+
+        return $this->url;
     }
 }
