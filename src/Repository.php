@@ -256,6 +256,48 @@ final class Repository
         return $site;
     }
 
+    /**
+     * 同分类内移动网站卡片：与上一个/下一个同类站点交换位置。
+     * 只交换同分类成员，避免跨组移动时页面顺序看起来没变化。
+     */
+    public function moveSite(string $id, string $direction): bool
+    {
+        $rows = $this->read($this->sitesFile);
+        $index = null;
+        $categoryId = null;
+        foreach ($rows as $i => $row) {
+            if (($row['id'] ?? '') === $id) {
+                $index = $i;
+                $categoryId = $row['categoryId'] ?? null;
+                break;
+            }
+        }
+        if ($index === null || $categoryId === null) {
+            return false;
+        }
+
+        $peers = [];
+        foreach ($rows as $i => $row) {
+            if (($row['categoryId'] ?? null) === $categoryId) {
+                $peers[] = $i;
+            }
+        }
+        $pos = array_search($index, $peers, true);
+        if ($pos === false) {
+            return false;
+        }
+
+        $targetPos = $direction === 'up' ? $pos - 1 : $pos + 1;
+        if ($targetPos < 0 || $targetPos >= count($peers)) {
+            return false;
+        }
+        $target = $peers[$targetPos];
+
+        [$rows[$index], $rows[$target]] = [$rows[$target], $rows[$index]];
+        $this->write($this->sitesFile, array_values($rows));
+        return true;
+    }
+
     public function deleteSite(string $id): bool
     {
         $rows = $this->read($this->sitesFile);

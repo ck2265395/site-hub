@@ -1,7 +1,7 @@
 [
     {
         "id": "site-oidc",
-        "name": "OIDC 平台",
+        "name": "OIDC门户-本地",
         "url": "http://localhost:3200/",
         "icon": "O",
         "categoryId": "e0f7c09533f1",
@@ -11,7 +11,8 @@
         "cwd": "C:\\phpstudy_pro\\WWW\\wb-oidc",
         "command": "npm run dev",
         "note": "",
-        "createdAt": 1796198793
+        "createdAt": 1796198793,
+        "color": ""
     },
     {
         "id": "site-github",
@@ -70,7 +71,8 @@
         "cwd": null,
         "command": null,
         "note": "",
-        "createdAt": 1796203247
+        "createdAt": 1796203247,
+        "color": "#2980b9"
     },
     {
         "id": "b728b2efce04",
@@ -157,7 +159,8 @@
         "cwd": null,
         "command": null,
         "note": "",
-        "createdAt": 1796204815
+        "createdAt": 1796204815,
+        "color": "#f1c40f"
     },
     {
         "id": "a35f25a2ea16",
@@ -171,7 +174,8 @@
         "cwd": null,
         "command": null,
         "note": "",
-        "createdAt": 1796204866
+        "createdAt": 1796204866,
+        "color": "#f1c40f"
     },
     {
         "id": "2a0197f747f8",
@@ -185,7 +189,8 @@
         "cwd": null,
         "command": null,
         "note": "",
-        "createdAt": 1796204902
+        "createdAt": 1796204902,
+        "color": "#9b59b6"
     },
     {
         "id": "af2c86dcdcdb",
@@ -199,7 +204,8 @@
         "cwd": null,
         "command": null,
         "note": "",
-        "createdAt": 1796204928
+        "createdAt": 1796204928,
+        "color": "#9b59b6"
     },
     {
         "id": "b8988754d8cd",
@@ -230,5 +236,35 @@
         "note": "",
         "createdAt": 1796205456,
         "color": "#2c3e50"
+    },
+    {
+        "id": "2c6cd4170986",
+        "name": "OIDC后台-本地",
+        "url": "http://localhost:3200/login?redirect=/console/clients",
+        "icon": "O",
+        "categoryId": "e0f7c09533f1",
+        "kind": "local",
+        "host": "localhost",
+        "port": 3200,
+        "cwd": null,
+        "command": null,
+        "note": "",
+        "createdAt": 1796259971,
+        "color": "#1abc9c"
+    },
+    {
+        "id": "94d96592ca16",
+        "name": "Casdoor",
+        "url": "https://auth.mdrop.co/",
+        "icon": "C",
+        "categoryId": "external",
+        "kind": "remote",
+        "host": null,
+        "port": 0,
+        "cwd": null,
+        "command": null,
+        "note": "",
+        "createdAt": 1796260166,
+        "color": "#7f8c8d"
     }
 ]

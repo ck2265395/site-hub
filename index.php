@@ -160,7 +160,7 @@ foreach ($sites as $index => $site) {
             <?php foreach ($groups as $group): ?>
                 <section class="category-group">
                     <div class="group-head">
-                        <span class="group-dot" style="background:<?= e($group['color']) ?>"></span>
+                        <span class="group-mark" style="background:<?= e($group['color']) ?>"></span>
                         <h2 class="group-title"><?= e($group['name']) ?></h2>
                         <span class="group-count"><?= count($group['sites']) ?></span>
                     </div>
@@ -180,6 +180,9 @@ foreach ($sites as $index => $site) {
                                          data-id="<?= e($site->id) ?>"
                                          data-site="<?= e(json_encode($site->toArray(), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES)) ?>">
                                     <div class="card-actions">
+                                        <button type="button" class="icon-btn" data-act="move" data-direction="up" title="前移"><svg class="icon"><use href="#i-up"></use></svg></button>
+                                        <button type="button" class="icon-btn" data-act="move" data-direction="down" title="后移"><svg class="icon"><use href="#i-down"></use></svg></button>
+                                        <span class="action-sep"></span>
                                         <button type="button" class="icon-btn" data-act="edit" title="编辑"><svg class="icon"><use href="#i-edit"></use></svg></button>
                                         <button type="button" class="icon-btn danger" data-act="delete" title="删除"><svg class="icon"><use href="#i-close"></use></svg></button>
                                     </div>
@@ -322,7 +325,7 @@ foreach ($sites as $index => $site) {
                 $count = count(array_filter($sites, static fn (Site $site): bool => $site->categoryId === $category->id));
                 ?>
                 <div class="cat-row">
-                    <span class="cat-dot" style="background:<?= e($category->color) ?>"></span>
+                    <span class="cat-mark" style="background:<?= e($category->color) ?>"></span>
                     <span class="cat-name"><?= e($category->name) ?></span>
                     <span class="cat-count"><?= $count ?> 个网站</span>
                     <span class="cat-order">

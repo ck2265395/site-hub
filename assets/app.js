@@ -158,6 +158,18 @@
             return;
         }
 
+        if (action === 'move') {
+            button.disabled = true;
+            try {
+                await api('move_site', { id: card.dataset.id, direction: button.dataset.direction });
+                window.setTimeout(() => window.location.reload(), 120);
+            } catch (error) {
+                toast(error.message, true);
+                button.disabled = false;
+            }
+            return;
+        }
+
         if (action === 'delete') {
             const name = $('.site-name', card).textContent.trim();
             if (!window.confirm('确定删除「' + name + '」这张卡片吗？')) { return; }

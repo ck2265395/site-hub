@@ -109,7 +109,7 @@ a { color: inherit; text-decoration: none; }
 /* ---------- Category groups ---------- */
 .category-group { margin: 22px 0 0; }
 .group-head { display: flex; align-items: center; gap: 9px; margin-bottom: 10px; }
-.group-dot { width: 9px; height: 9px; border-radius: 50%; flex: none; }
+.group-mark { width: 9px; height: 9px; border-radius: 2px; transform: rotate(45deg); flex: none; }
 .group-title { margin: 0; font-size: 16px; font-weight: 750; color: var(--text); }
 .group-count {
     font-size: 11px; font-weight: 700; color: var(--muted);
@@ -140,7 +140,8 @@ a { color: inherit; text-decoration: none; }
 .site-card:hover { transform: translateY(-3px); box-shadow: 0 16px 34px rgba(44,62,80,.26); }
 .site-card.hidden { display: none; }
 
-.card-main { display: flex; align-items: center; min-width: 0; padding-right: 40px; }
+.card-main { display: flex; align-items: center; min-width: 0; padding-right: 8px; transition: padding-right .15s ease; }
+.site-card:hover .card-main { padding-right: 120px; }
 .card-info { min-width: 0; flex: 1; }
 .site-name {
     margin: 0 0 2px;
@@ -184,8 +185,9 @@ a { color: inherit; text-decoration: none; }
     white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
 
-.card-actions { position: absolute; top: 8px; right: 8px; display: flex; gap: 4px; opacity: 0; transition: opacity .15s; }
+.card-actions { position: absolute; top: 8px; right: 8px; display: flex; align-items: center; gap: 4px; opacity: 0; transition: opacity .15s; }
 .site-card:hover .card-actions { opacity: 1; }
+.action-sep { width: 1px; height: 16px; margin: 0 2px; background: rgba(var(--card-fg, 255,255,255), .3); }
 .icon-btn {
     width: 26px; height: 26px;
     display: grid; place-items: center;
@@ -286,7 +288,7 @@ a { color: inherit; text-decoration: none; }
 .cat-list-title { font-size: 12px; font-weight: 700; margin-bottom: 8px; }
 .cat-list-title small { font-weight: 400; color: var(--muted); margin-left: 6px; }
 .cat-row { display: flex; align-items: center; gap: 9px; padding: 6px 0; border-bottom: 1px solid var(--border); font-size: 12px; }
-.cat-dot { width: 9px; height: 9px; border-radius: 50%; }
+.cat-mark { width: 9px; height: 9px; border-radius: 2px; transform: rotate(45deg); }
 .cat-name { font-weight: 600; }
 .cat-count { margin-left: auto; color: var(--muted); font-size: 11px; }
 .cat-order { display: flex; gap: 3px; }

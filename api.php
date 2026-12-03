@@ -169,6 +169,17 @@ try {
             return $site->toArray();
         })(),
 
+        'move_site' => (function () use ($repo, $payload): array {
+            $direction = (string) ($payload['direction'] ?? '');
+            if (!in_array($direction, ['up', 'down'], true)) {
+                throw new InvalidArgumentException('移动方向无效');
+            }
+            if (!$repo->moveSite((string) ($payload['id'] ?? ''), $direction)) {
+                throw new RuntimeException('网站不存在或已在边界');
+            }
+            return ['moved' => true];
+        })(),
+
         'delete_site' => (function () use ($repo, $payload): array {
             if (!$repo->deleteSite((string) ($payload['id'] ?? ''))) {
                 throw new RuntimeException('网站不存在');
