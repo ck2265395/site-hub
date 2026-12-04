@@ -39,6 +39,16 @@ function textField(array $payload, string $key, int $maxLength, bool $required =
     return $value === '' ? null : $value;
 }
 
+function tabField(array $payload): string
+{
+    $tab = trim((string) ($payload['tab'] ?? 'local'));
+    if (!in_array($tab, ['local', 'foreign'], true)) {
+        throw new InvalidArgumentException('标签页无效');
+    }
+
+    return $tab;
+}
+
 function colorField(array $payload, bool $optional = false): string
 {
     $color = trim((string) ($payload['color'] ?? ''));
@@ -168,6 +178,7 @@ try {
         'add_category' => $repo->addCategory(
             textField($payload, 'name', 30) ?? '新分类',
             colorField($payload),
+            tabField($payload),
         )->toArray(),
 
         'move_category' => (function () use ($repo, $payload): array {
@@ -175,7 +186,10 @@ try {
             if (!in_array($direction, ['up', 'down'], true)) {
                 throw new InvalidArgumentException('移动方向无效');
             }
-            $repo->moveCategory((string) ($payload['id'] ?? ''), $direction);
+            $moved = $repo->moveCategory((string) ($payload['id'] ?? ''), $direction);
+            if (!$moved) {
+                throw new RuntimeException('分类不存在或已在边界');
+            }
             return ['moved' => true];
         })(),
 

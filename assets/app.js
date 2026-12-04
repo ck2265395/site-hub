@@ -15,6 +15,15 @@
     const fColorRow = $('#fColorRow');
     const toastWrap = $('#toastWrap');
 
+    // 当前标签页：所有操作后刷新都保留在同一个 tab
+    const activeTab = $('#siteGrid').dataset.tab || 'local';
+    function reloadUrl() {
+        return window.location.pathname + '?tab=' + encodeURIComponent(activeTab);
+    }
+    function reloadPage(delay) {
+        window.setTimeout(() => { window.location.href = reloadUrl(); }, delay);
+    }
+
     function syncColorFields() {
         fColorRow.classList.toggle('off', fAutoColor.checked);
     }
@@ -148,7 +157,7 @@
             await api(isEdit ? 'update_site' : 'add_site', payload);
             closeModal(siteModal);
             toast(isEdit ? '已保存修改' : '网站已添加');
-            window.setTimeout(() => window.location.reload(), 350);
+            reloadPage(350);
         } catch (error) {
             toast(error.message, true);
             button.disabled = false;
@@ -171,7 +180,7 @@
             button.disabled = true;
             try {
                 await api('move_site', { id: card.dataset.id, direction: button.dataset.direction });
-                window.setTimeout(() => window.location.reload(), 120);
+                reloadPage(120);
             } catch (error) {
                 toast(error.message, true);
                 button.disabled = false;
@@ -185,7 +194,7 @@
             try {
                 await api('delete_site', { id: card.dataset.id });
                 toast('已删除「' + name + '」');
-                window.setTimeout(() => window.location.reload(), 350);
+                reloadPage(350);
             } catch (error) {
                 toast(error.message, true);
             }
@@ -242,7 +251,7 @@
             await api('add_category', payload);
             closeModal(categoryModal);
             toast('分类已创建');
-            window.setTimeout(() => window.location.reload(), 350);
+            reloadPage(350);
         } catch (error) {
             toast(error.message, true);
         }
@@ -261,7 +270,7 @@
             try {
                 await api('move_category', { id: moveButton.dataset.moveCat, direction: moveButton.dataset.direction });
                 try { sessionStorage.setItem('site-hub-open-categories', '1'); } catch (err) { /* 忽略 */ }
-                window.location.reload();
+                window.location.href = reloadUrl();
             } catch (error) {
                 toast(error.message, true);
             }
@@ -274,7 +283,7 @@
         try {
             await api('delete_category', { id: button.dataset.delCat });
             toast('分类已删除');
-            window.setTimeout(() => window.location.reload(), 350);
+            reloadPage(350);
         } catch (error) {
             toast(error.message, true);
         }

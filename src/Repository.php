@@ -138,6 +138,21 @@ final class Repository
         );
     }
 
+    /**
+     * 按标签页过滤分类；tab 为 null 时返回全部分类。
+     *
+     * @return list<Category>
+     */
+    public function categoriesByTab(?string $tab = null): array
+    {
+        $all = $this->categories();
+        if ($tab === null) {
+            return $all;
+        }
+
+        return array_values(array_filter($all, static fn (Category $category): bool => $category->tab === $tab));
+    }
+
     /** @return list<Site> */
     public function sites(): array
     {
@@ -171,9 +186,9 @@ final class Repository
         file_put_contents($file, $json . PHP_EOL, LOCK_EX);
     }
 
-    public function addCategory(string $name, string $color): Category
+    public function addCategory(string $name, string $color, string $tab = 'local'): Category
     {
-        $category = new Category(self::newId(), $name, $color);
+        $category = new Category(self::newId(), $name, $color, $tab);
         $rows = $this->read($this->categoriesFile);
         $rows[] = $category->toArray();
         $this->write($this->categoriesFile, $rows);
@@ -182,26 +197,41 @@ final class Repository
     }
 
     /**
-     * 上移或下移分类，直接重排 categories.json 的阵列顺序。
+     * 上移或下移分类：只在同一标签页内交换，避免跨 tab 排序看起来没反应。
      */
     public function moveCategory(string $id, string $direction): bool
     {
         $rows = $this->read($this->categoriesFile);
         $index = null;
+        $tab = null;
         foreach ($rows as $i => $row) {
             if (($row['id'] ?? '') === $id) {
                 $index = $i;
+                $tab = Category::fromArray($row)->tab;
                 break;
             }
         }
-        if ($index === null) {
+        if ($index === null || $tab === null) {
             return false;
         }
 
-        $target = $direction === 'up' ? $index - 1 : $index + 1;
-        if ($target < 0 || $target >= count($rows)) {
+        // 收集同一 tab 的所有位置，按当前位置找相邻项
+        $peers = [];
+        foreach ($rows as $i => $row) {
+            if (Category::fromArray($row)->tab === $tab) {
+                $peers[] = $i;
+            }
+        }
+        $pos = array_search($index, $peers, true);
+        if ($pos === false) {
             return false;
         }
+
+        $targetPos = $direction === 'up' ? $pos - 1 : $pos + 1;
+        if ($targetPos < 0 || $targetPos >= count($peers)) {
+            return false;
+        }
+        $target = $peers[$targetPos];
 
         [$rows[$index], $rows[$target]] = [$rows[$target], $rows[$index]];
         $this->write($this->categoriesFile, array_values($rows));

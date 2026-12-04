@@ -33,5 +33,29 @@
         "id": "other",
         "name": "其他",
         "color": "#9b59b6"
+    },
+    {
+        "id": "b921b9aa1b1e",
+        "name": "常用海外",
+        "color": "#3498db",
+        "tab": "foreign"
+    },
+    {
+        "id": "5e8bbffeebde",
+        "name": "科技资讯",
+        "color": "#3498db",
+        "tab": "foreign"
+    },
+    {
+        "id": "f7828b0d856a",
+        "name": "程序员社区",
+        "color": "#1abc9c",
+        "tab": "foreign"
+    },
+    {
+        "id": "e83346b11b3d",
+        "name": "趋势发现",
+        "color": "#9b59b6",
+        "tab": "foreign"
     }
 ]

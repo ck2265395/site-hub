@@ -25,7 +25,19 @@ function lowerText(string $value): string
 }
 
 $repo = new Repository();
-$categories = $repo->categories();
+
+// 标签页：local = 本地站点，foreign = 国外网站
+$tabs = [
+    'local' => '本地站点',
+    'foreign' => '国外网站',
+];
+$activeTab = (string) ($_GET['tab'] ?? 'local');
+if (!array_key_exists($activeTab, $tabs)) {
+    $activeTab = 'local';
+}
+$tabQuery = '?tab=' . $activeTab;
+
+$categories = $repo->categoriesByTab($activeTab);
 $sites = $repo->sites();
 
 $categoryColors = [];
@@ -67,7 +79,12 @@ function cardForeground(string $hex): string
     return $luminance > 0.62 ? '44,62,80' : '255,255,255';
 }
 
-$localSites = array_values(array_filter($sites, static fn (Site $site): bool => $site->kind->isLocal()));
+// 只探测当前 tab 会渲染出来的本地站点，避免无谓的端口等待
+$visibleCategoryIds = array_map(static fn (Category $category): string => $category->id, $categories);
+$localSites = array_values(array_filter(
+    $sites,
+    static fn (Site $site): bool => $site->kind->isLocal() && in_array($site->categoryId, $visibleCategoryIds, true),
+));
 $statusMap = [];
 foreach ($localSites as $site) {
     $statusMap[$site->id] = PortProbe::isUp($site->host, $site->port);
@@ -80,8 +97,13 @@ foreach ($categories as $category) {
     $groupIdx[$category->id] = count($groups);
     $groups[] = ['name' => $category->name, 'color' => $category->color, 'sites' => []];
 }
+// 只把当前 tab 分类下的网站放进来；其它 tab 的网站不参与本页渲染
+$visibleSites = array_values(array_filter(
+    $sites,
+    static fn (Site $site): bool => in_array($site->categoryId, $visibleCategoryIds, true),
+));
 $ungroupedIdx = null;
-foreach ($sites as $index => $site) {
+foreach ($visibleSites as $index => $site) {
     $target = $groupIdx[$site->categoryId] ?? null;
     if ($target === null) {
         if ($ungroupedIdx === null) {
@@ -99,7 +121,7 @@ foreach ($sites as $index => $site) {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>本地网站中台</title>
-<link rel="stylesheet" href="assets/style.css?v=20261203e">
+<link rel="stylesheet" href="assets/style.css?v=20261204a">
 <script>
 (function () {
     try {
@@ -149,12 +171,21 @@ foreach ($sites as $index => $site) {
 </header>
 
 <div class="page">
-    <main id="siteGrid">
-        <?php if ($sites === []): ?>
+    <nav class="tabs" aria-label="标签页">
+        <?php foreach ($tabs as $tabKey => $tabName): ?>
+            <a class="tab <?= $tabKey === $activeTab ? 'active' : '' ?>"
+               href="?tab=<?= e($tabKey) ?>"
+               data-tab="<?= e($tabKey) ?>"
+               title="<?= e($tabName) ?>"><?= e($tabName) ?></a>
+        <?php endforeach; ?>
+    </nav>
+
+    <main id="siteGrid" data-tab="<?= e($activeTab) ?>">
+        <?php if ($categories === []): ?>
             <div class="empty" id="emptyState">
                 <svg class="icon empty-icon"><use href="#i-empty"></use></svg>
-                <h2>还没有网站</h2>
-                <p>点右上角「新增网站」建立第一张卡片，或先建几个分类。</p>
+                <h2>「<?= e($tabs[$activeTab]) ?>」还没有分类</h2>
+                <p>点右上角「新建分类」建一个属于本标签页的分类，再「新增网站」建立卡片。</p>
             </div>
         <?php else: ?>
             <?php foreach ($groups as $group): ?>
@@ -224,7 +255,7 @@ foreach ($sites as $index => $site) {
 
     <footer class="footer">
         配置文件：<code>data/categories.json</code> · <code>data/sites.json</code>
-        <span>页面加载时探测本地端口状态</span>
+        <span>当前标签页：<?= e($tabs[$activeTab]) ?> · 页面加载时探测本地端口状态</span>
     </footer>
 </div>
 
@@ -303,10 +334,12 @@ foreach ($sites as $index => $site) {
     <div class="modal-mask" data-close></div>
     <div class="modal-panel small">
         <div class="modal-head">
-            <h2>新建分类</h2>
+            <h2>新建分类 · <?= e($tabs[$activeTab]) ?></h2>
             <button type="button" class="icon-btn" data-close title="关闭"><svg class="icon"><use href="#i-close"></use></svg></button>
         </div>
         <form id="categoryForm" autocomplete="off">
+            <input type="hidden" name="tab" id="cTab" value="<?= e($activeTab) ?>">
+            <div class="form-hint">将创建到标签页：<strong><?= e($tabs[$activeTab]) ?></strong></div>
             <label class="field">分类名称 <input name="name" id="cName" required maxlength="30" placeholder="例如：常用工具"></label>
             <label class="field">颜色
                 <div class="color-row">
@@ -329,7 +362,7 @@ foreach ($sites as $index => $site) {
             </div>
         </form>
         <div class="cat-list">
-            <div class="cat-list-title">已有分类 <small>分类下有网站时不可删除</small></div>
+            <div class="cat-list-title">「<?= e($tabs[$activeTab]) ?>」下的分类 <small>分类下有网站时不可删除</small></div>
             <?php foreach ($categories as $category): ?>
                 <?php
                 $count = count(array_filter($sites, static fn (Site $site): bool => $site->categoryId === $category->id));
@@ -351,6 +384,6 @@ foreach ($sites as $index => $site) {
 
 <div class="toast-wrap" id="toastWrap"></div>
 
-<script src="assets/app.js?v=20261203b"></script>
+<script src="assets/app.js?v=20261204a"></script>
 </body>
 </html>
